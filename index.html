@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jharkhand Samachar | Latest News</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1733;
+      --card2:#111c3d;
+      --text:#eaf0ff;
+      --muted:#b9c3e6;
+      --accent:#00e5ff;
+      --accent2:#7c4dff;
+      --danger:#ff3d71;
+      --line:rgba(255,255,255,.08);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0; font-family: system-ui, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 20% 10%, rgba(124,77,255,.25), transparent 60%),
+                  radial-gradient(1000px 600px at 80% 20%, rgba(0,229,255,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+
+    header{
+      position:sticky; top:0; z-index:99;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.65);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav{
+      max-width:1100px; margin:auto;
+      padding:14px 16px;
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+
+    .brand small{ display:block; font-weight:600; color:var(--muted); margin-top:2px; }
+
+    .right{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+
+    .search{
+      display:flex; align-items:center; gap:8px;
+      padding:10px 12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      min-width:260px;
+    }
+    .search input{
+      width:100%;
+      background:transparent; border:none; outline:none;
+      color:var(--text);
+      font-size:14px;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border:none; cursor:pointer;
+      border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,77,255,.9), rgba(0,229,255,.9));
+      color:#06101f; font-weight:800;
+      box-shadow: 0 12px 30px rgba(0,229,255,.12);
+      transition:.15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); }
+
+    .ticker{
+      max-width:1100px; margin: 10px auto 0;
+      padding: 10px 16px 14px;
+    }
+    .ticker-box{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      overflow:hidden;
+      display:flex; align-items:center;
+    }
+    .tag{
+      background: linear-gradient(135deg, var(--danger), #ffb300);
+      color:#12000a;
+      padding:10px 14px;
+      font-weight:900;
+      letter-spacing:.4px;
+      white-space:nowrap;
+    }
+    marquee{
+      padding:10px 14px;
+      color: var(--muted);
+      font-weight:700;
+    }
+
+    .container{
+      max-width:1100px; margin:auto; padding: 14px 16px 40px;
+    }
+
+    .filters{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin: 14px 0 18px;
+    }
+
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s;
+    }
+    .chip:hover{ border-color: rgba(0,229,255,.35); }
+    .chip.active{
+      background: linear-gradient(135deg, rgba(124,77,255,.35), rgba(0,229,255,.25));
+      border-color: rgba(0,229,255,.45);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+    }
+
+    @media(max-width:900px){
+      .grid{ grid-template-columns: 1fr; }
+      .search{ min-width: 180px; }
+    }
+
+    .panel{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: 22px;
+      padding:14px;
+    }
+
+    .panel h2{
+      margin:0 0 12px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+
+    .news-card{
+      padding:14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      margin-bottom:12px;
+    }
+
+    .news-card h3{
+      margin:0 0 8px;
+      font-size:18px;
+      line-height:1.25;
+    }
+
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .read{
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(0,229,255,.25);
+      text-decoration:none;
+      color: var(--accent);
+      font-weight:900;
+    }
+
+    .side-item{
+      padding:12px;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      margin-bottom:10px;
+    }
+    .side-item a{ color:var(--text); text-decoration:none; font-weight:800; }
+    .side-item small{ display:block; color:var(--muted); margin-top:6px; font-weight:700; }
+
+    footer{
+      text-align:center;
+      padding:18px;
+      color: rgba(234,240,255,.65);
+      border-top:1px solid var(--line);
+      background: rgba(0,0,0,.15);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <img src="logo.svg" alt="Jharkhand Samachar" style="height:44px;">
+      <div>
+        Jharkhand Samachar
+        <small>Latest Jharkhand News • Fast • Clean</small>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="search">
+        🔎 <input id="search" type="text" placeholder="News search karein..." />
+      </div>
+      <button class="btn" onclick="loadNews()">↻ Refresh</button>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-box">
+      <div class="tag">BREAKING</div>
+      <marquee id="breaking">Loading breaking news...</marquee>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="filters" id="filters">
+    <button class="chip active" onclick="setQuery('Jharkhand')">All Jharkhand</button>
+    <button class="chip" onclick="setQuery('Ranchi Jharkhand')">Ranchi</button>
+    <button class="chip" onclick="setQuery('Dhanbad Jharkhand')">Dhanbad</button>
+    <button class="chip" onclick="setQuery('Jamshedpur Jharkhand')">Jamshedpur</button>
+    <button class="chip" onclick="setQuery('Bokaro Jharkhand')">Bokaro</button>
+    <button class="chip" onclick="setQuery('Deoghar Jharkhand')">Deoghar</button>
+    <button class="chip" onclick="setQuery('Hazaribagh Jharkhand')">Hazaribagh</button>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <h2>📰 Latest News</h2>
+      <div id="news">Loading...</div>
+    </div>
+
+    <div class="panel">
+      <h2>⚡ Trending</h2>
+      <div id="trending">Loading...</div>
+
+      <h2 style="margin-top:18px;">📌 About</h2>
+      <div class="side-item">
+        <a href="#">Jharkhand Samachar</a>
+        <small>Jharkhand ki har badi khabar, ek hi jagah.</small>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Jharkhand Samachar | Made with ❤️ for Jharkhand
+</footer>
+
+<script>
+  let query = "Jharkhand";
+  let allNews = [];
+
+  function setQuery(q){
+    query = q;
+
+    // active chip
+    document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
+    event.target.classList.add("active");
+
+    loadNews();
+  }
+
+  function getRSS(q){
+    return `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=hi&gl=IN&ceid=IN:hi`;
+  }
+
+  async function loadNews(){
+    document.getElementById("news").innerHTML = "Loading latest news...";
+    document.getElementById("trending").innerHTML = "Loading trending...";
+
+    try{
+      const rss = getRSS(query);
+      const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(rss));
+      const data = await res.json();
+
+      allNews = data.items || [];
+
+      // Latest news
+      let html = "";
+      allNews.slice(0, 18).forEach(item=>{
+        html += `
+          <div class="news-card">
+            <h3>${item.title}</h3>
+            <div class="meta">
+              <span>🕒 ${new Date(item.pubDate).toLocaleString()}</span>
+              <span>📍 ${query.replace(" Jharkhand","")}</span>
+            </div>
+            <a class="read" href="${item.link}" target="_blank">पूरा पढ़ें →</a>
+          </div>
+        `;
+      });
+      document.getElementById("news").innerHTML = html || "No news found.";
+
+      // Trending side list
+      let t = "";
+      allNews.slice(0, 8).forEach(item=>{
+        t += `
+          <div class="side-item">
+            <a href="${item.link}" target="_blank">${item.title}</a>
+            <small>🕒 ${new Date(item.pubDate).toLocaleString()}</small>
+          </div>
+        `;
+      });
+      document.getElementById("trending").innerHTML = t || "No trending news.";
+
+      // Breaking ticker
+      const breakingText = allNews.slice(0, 10).map(n => "🔥 " + n.title).join("   •   ");
+      document.getElementById("breaking").innerText = breakingText || "No breaking news";
+
+    }catch(err){
+      document.getElementById("news").innerHTML = "News load nahi ho pa raha. Thodi der baad try karein.";
+      document.getElementById("trending").innerHTML = "";
+      document.getElementById("breaking").innerText = "Breaking news load nahi ho pa raha.";
+    }
+  }
+
+  // Search filter
+  document.getElementById("search").addEventListener("input", function(){
+    const q = this.value.toLowerCase();
+    const filtered = allNews.filter(n => n.title.toLowerCase().includes(q));
+
+    let html = "";
+    filtered.slice(0, 18).forEach(item=>{
+      html += `
+        <div class="news-card">
+          <h3>${item.title}</h3>
+          <div class="meta">
+            <span>🕒 ${new Date(item.pubDate).toLocaleString()}</span>
+            <span>🔎 Search Result</span>
+          </div>
+          <a class="read" href="${item.link}" target="_blank">पूरा पढ़ें →</a>
+        </div>
+      `;
+    });
+
+    document.getElementById("news").innerHTML = html || "Search me koi news nahi mila.";
+  });
+
+  loadNews();
+</script>
+
+</body>
+</html>
